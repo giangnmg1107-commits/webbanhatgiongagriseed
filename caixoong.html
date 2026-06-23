@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Hạt Giống Cải Xoong</title>
+
+<style>
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f4f4f4;
+    margin:0;
+}
+
+h1{
+    background:#2e7d32;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin:0;
+}
+
+.product-detail{
+    max-width:1000px;
+    margin:40px auto;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 0 15px rgba(0,0,0,0.15);
+    display:flex;
+    gap:40px;
+}
+
+.product-detail img{
+    width:400px;
+    height:400px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.detail-info{
+    flex:1;
+}
+
+.price{
+    color:red;
+    font-size:28px;
+}
+
+.buy-btn{
+    background:#4caf50;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.back-btn{
+    display:inline-block;
+    margin-top:20px;
+    background:#2196f3;
+    color:white;
+    text-decoration:none;
+    padding:10px 20px;
+    border-radius:8px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🌱 Chi Tiết Sản Phẩm</h1>
+
+<div class="product-detail">
+
+
+<img src="images/hat12.jpg" alt="Hạt Giống Cải Xoong">
+
+<div class="detail-info">
+
+    <h2>Hạt Giống Cải Xoong</h2>
+
+    <h3 class="price">
+        32.000 VNĐ
+    </h3>
+
+    <h3>⭐ Đánh giá khách hàng</h3>
+
+    <p>⭐⭐⭐⭐⭐ 4.7/5 (150 đánh giá)</p>
+
+    <h3>📄 Mô tả sản phẩm</h3>
+
+    <p>
+        Hạt giống cải xoong chất lượng cao,
+        dễ gieo trồng và có tỷ lệ nảy mầm tốt.
+    </p>
+
+    <p>
+        Rau cải xoong giàu vitamin,
+        thân mềm, lá xanh đậm,
+        thích hợp cho các món canh và salad.
+    </p>
+
+    <p>
+        Thời gian thu hoạch:
+        30 - 40 ngày sau gieo.
+    </p>
+
+    <h3>🌿 Hướng dẫn trồng</h3>
+
+    <ul>
+        <li>Ngâm hạt 2 giờ trước khi gieo.</li>
+        <li>Gieo trên đất tơi xốp, giàu dinh dưỡng.</li>
+        <li>Tưới nước đều mỗi ngày.</li>
+        <li>Đặt nơi thoáng mát, có ánh sáng nhẹ.</li>
+        <li>Thu hoạch khi cây cao khoảng 15–20cm.</li>
+    </ul>
+
+    <button class="buy-btn" onclick="buyNow()">
+    🛒 Mua Ngay
+</button>
+    <br><br>
+
+    <a href="index.html" class="back-btn">
+        ⬅ Quay lại trang chủ
+    </a>
+
+</div>
+
+
+</div>
+<script>
+
+function buyNow(){
+
+    let cart =
+    JSON.parse(localStorage.getItem("cart"))
+    || [];
+
+    cart.push({
+        name:"Hạt Giống Cải Xoong",
+        price:"32.000 VNĐ",
+        image:"images/hat12.jpg"
+    });
+
+    localStorage.setItem(
+        "cart",
+        JSON.stringify(cart)
+    );
+
+    alert("Đã thêm vào giỏ hàng!");
+
+    window.location.href="index.html";
+}
+
+</script>
+</body>
+</html>

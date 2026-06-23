@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriSeed</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+
+    <div class="header-content">
+
+        <img src="images/logo.jpg"
+         
+             alt="Logo AgriSeed"
+             class="logo">
+  
+        <div class="header-text">
+
+            <h1>AgriSeed</h1>
+
+            <p>Chuyên cung cấp hạt giống chất lượng cao</p>
+
+            <p>
+                🌱 Hạt giống chất lượng • 🚚 Giao hàng toàn quốc • 💯 Cam kết nảy mầm
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="header-right">
+
+        <a href="yeuthich.html">
+            ❤️ Yêu thích
+        </a>
+
+        <a href="admin.html">
+            📊 Admin
+        </a>
+
+        <button onclick="toggleDarkMode()">
+            🌙 Dark Mode
+        </button>
+
+    </div>
+
+</header>
+<section class="banner">
+   
+</section>
+
+    <nav>
+      <div class="menu">
+            <a href="#">Trang chủ</a>
+            <a href="#sanpham">Sản phẩm</a>
+            <a href="#" onclick="showLogin()">Đăng nhập</a>
+            <a href="donhang.html">Đơn hàng</a>
+            <a href="tintuc.html">📰 Tin tức</a>
+            <a href="#" onclick="showContact(event)">Liên hệ</a>
+            
+        </div>
+        <div class="search-cart">
+            <input type="text" id="searchInput" placeholder="Tìm kiếm hạt giống..." onkeyup="searchProduct()">
+             <button class="search-btn">🔍</button>
+            <div class="cart" onclick="showCart()">
+                🛒 Giỏ hàng (<span id="cart-count">0</span>)
+            </div>
+        </div>  
+    </nav>
+
+    <div id="cart-box" style="display:none;">
+        <h2>🛒 Giỏ hàng của bạn</h2>
+        <div id="cart-items"></div>
+        <h3 id="total-price">Tổng tiền: 0 VNĐ</h3>
+        <input type="text"
+       id="voucher"
+       placeholder="Nhập mã giảm giá">
+
+<button onclick="applyVoucher()">
+    Áp dụng
+</button>
+
+<p id="voucher-message"></p>
+<div class="voucher-box">
+🎟️ Mã giảm giá:
+GIAM10 (10%) |
+GIAM20 (20%)
+</div>
+        <button class="checkout-btn" onclick="checkout()">Thanh toán</button>
+    </div>
+</nav>
+<div id="login-box" style="display:none;">
+    
+    <h2>Đăng nhập</h2>
+
+    <input type="text"
+           id="username"
+           placeholder="Tên đăng nhập">
+
+    <input type="password"
+           id="password"
+           placeholder="Mật khẩu">
+
+    <button onclick="login()">
+        Đăng nhập
+    </button>
+    </div>
+<section id="lienhe" class="contact">
+
+    <h2>📧 Liên Hệ Với Chúng Tôi</h2>
+
+    <form onsubmit="sendMessage(event)">
+
+        <input
+        type="text"
+        id="name"
+        placeholder="Họ và tên"
+        required>
+
+        <input
+        type="email"
+        id="email"
+        placeholder="Email"
+        required>
+
+        <textarea
+        id="message"
+        placeholder="Nhập nội dung phản hồi..."
+        required>
+        </textarea>
+
+        <button type="submit">
+            Gửi phản hồi
+        </button>
+
+    </form>
+</section>
+
+</div>
+   
+    </section>
+</section>
+
+<section class="categories">
+<section class="best-seller">
+<div id="promo-banner">
+    </marquee>
+        🎉 Giảm 20% tất cả hạt giống rau xanh tuần này!
+    </marquee>
+</div>
+    <h2>🔥 Sản Phẩm Bán Chạy</h2>
+
+    <div class="best-products">
+
+        <div class="best-card">
+            <img src="images/hat2.jpg">
+            <h3>Hạt Giống Cà Chua Bi</h3>
+            <p>⭐⭐⭐⭐⭐</p>
+        </div>
+
+        <div class="best-card">
+            <img src="images/hat3.jpg">
+            <h3>Hạt Giống Rau Muống</h3>
+            <p>⭐⭐⭐⭐⭐</p>
+        </div>
+
+        <div class="best-card">
+            <img src="images/hat10.jpg">
+            <h3>Hạt Giống Cà Rốt</h3>
+            <p>⭐⭐⭐⭐⭐</p>
+        </div>
+
+    </div>
+
+</section>
+    <button onclick="filterProduct('all')">🌱 Tất cả</button>
+
+    <button onclick="filterProduct('rau-an-la')">🥬 Rau ăn lá</button>
+
+    <button onclick="filterProduct('rau-cu')">🥕 Rau củ</button>
+
+    <button onclick="filterProduct('rau-qua')">🍅 Rau quả</button>
+
+    <button onclick="filterProduct('gia-vi')">🌶️ Gia vị</button>
+
+</section>
+    <section class="products" id="sanpham">
+
+        <div class="card product rau-an-la">
+     <button class="favorite-btn"
+    onclick="addFavorite('Hạt Giống Cải Bẹ Xanh')">
+        ❤️
+    </button>
+    <a href="caibe.html">
+        <img src="images/hạt1.jpg" alt="">
+    </a>
+    <h3>Hạt Giống Cải Bẹ Xanh</h3>
+    <p>50.000 VNĐ</p>
+    <button onclick="addToCart('Hạt Giống Cải Bẹ Xanh', '50.000 VNĐ', 'images/hạt1.jpg')">Mua ngay</button>
+</div>
+   
+
+</button>
+        </div>
+
+        <div class="card product rau-qua">
+            <button class="favorite-btn"
+    onclick="addFavorite('Hạt Giống Cà Chua Bi')">
+        ❤️
+         </button>
+           <a href="cachuabi.html">
+    <img src="images/hat2.jpg" alt="">
+</a>
+            <h3>Hạt Giống Cà Chua Bi</h3>
+        <p>40.000 VNĐ</p>
+            <button onclick="addToCart(
+'Hạt Giống Cà Chua Bi',
+'40.000 VNĐ',
+'images/hat2.jpg'
+)">
+    Mua ngay
+</button>
+   
+        </div>
+
+        <div class="card product rau-an-la">
+            <button class="favorite-btn"
+            
+    onclick="addFavorite('Hạt Giống Rau Muống ')">
+        ❤️
+         </button>
+            <a href="raumuong.html">
+    <img src="images/hat3.jpg" alt="Rau Muống">
+</a>
+            <h3>Hạt Giống Rau Muống</h3>
+            <p>30.000 VNĐ</p>
+            <button onclick="addToCart(
+'Hạt Giống Rau Muống',
+'30.000 VNĐ',
+'images/hat3.jpg'
+)">
+    Mua ngay
+</button>
+    
+
+        </div>
+
+        <div class="card product rau-qua">
+            <button class="favorite-btn"
+    onclick="addFavorite('Hạt Giống Bí Đỏ')">
+        ❤️
+         </button>
+            <a href="bido.html">
+    <img src="images/hat4.jpg" alt="Bí Đỏ">
+</a>
+            <h3>Hạt Giống Bí Đỏ </h3>
+            <p>30.000 VNĐ</p>
+            <button onclick="addToCart(
+'Hạt Giống Bí Đỏ ',
+'30.000 VNĐ',
+'images/hat4.jpg'
+)">
+    Mua ngay
+</button>
+        </div>
+
+        <div class="card product">
+            <button class="favorite-btn"
+    onclick="addFavorite('Hạt Giống Đậu Que')">
+        ❤️
+         </button>
+            <a href="dauque.html">
+    <img src="images/hat5.jpg" alt="Đậu Que">
+</a>
+            <h3>Hạt Giống Đậu Que</h3>
+            <p>30.000 VNĐ</p>
+            <button onclick="addToCart(
+'Hạt Giống Đậu Que ',
+'30.000 VNĐ',
+'images/hat5.jpg'
+)">
+    Mua ngay
+</button>
+        </div>
+
+        <div class="card product rau-qua">
+            <button class="favorite-btn"
+    onclick="addFavorite('Hạt Giống Dưa Leo')">
+        ❤️
+         </button>
+    <a href="dualeo.html">
+    <img src="images/hat6.jpg" alt="Dưa Leo">
+</a>
+    <h3>Hạt Giống Dưa Leo</h3>
+    <p>35.000 VNĐ</p>
+    <button onclick="addToCart(
+'Hạt Giống Dưa Leo',
+'30.000 VNĐ',
+'images/hat6.jpg'
+)">
+    Mua ngay
+</button>
+</div>
+
+<div class="card product gia-vi">
+    <button class="favorite-btn"
+    onclick="addFavorite('Hạt Giống Ớt')">
+        ❤️
+         </button>
+    <a href="ot.html">
+    <img src="images/hat7.jpg" alt="Ớt">
+</a>
+    <h3>Hạt Giống Ớt</h3>
+    <p>25.000 VNĐ</p>
+    <button onclick="addToCart(
+'Hạt Giống Ớt ',
+'30.000 VNĐ',
+'images/hat7.jpg'
+)">
+    Mua ngay
+</button>
+</div>
+
+<div class="card product rau-cu">
+    <button class="favorite-btn"
+    onclick="addFavorite('Hạt Giống Bắp Cải ')">
+        ❤️
+         </button>
+    <a href="bapcai.html">
+    <img src="images/hat8.jpg" alt="Bắp Cải">
+</a>
+    <h3>Hạt Giống Bắp Cải</h3>
+    <p>45.000 VNĐ</p>
+    <button onclick="addToCart(
+'Hạt Giống Bắp Cái ',
+'30.000 VNĐ',
+'images/hat8.jpg'
+)">
+    Mua ngay
+</button>
+</div>
+
+<div class="card product rau-qua">
+    <button class="favorite-btn"
+    onclick="addFavorite('Hạt Giống Mướp Hương ')">
+        ❤️
+         </button>
+    <a href="muophuong.html">
+    <img src="images/hat9.jpg" alt="Mướp Hương">
+</a>
+    <h3>Hạt Giống Mướp Hương  </h3>
+    <p>50.000 VNĐ</p>
+    <button onclick="addToCart(
+'Hạt Giống Mướp Hương ',
+'30.000 VNĐ',
+'images/hat9.jpg'
+)">
+    Mua ngay
+</button>
+</div>
+
+<div class="card product rau-cu">
+    <button class="favorite-btn"
+    onclick="addFavorite('Hạt Giống Cà Rốt ')">
+        ❤️
+         </button>
+    <a href="carot.html">
+    <img src="images/hat10.jpg" alt="Cà Rốt">
+</a>
+    <h3>Hạt Giống Cà Rốt</h3>
+    <p>30.000 VNĐ</p>
+    <button onclick="addToCart(
+'Hạt Giống Cà Rốt  ',
+'30.000 VNĐ',
+'images/hat10.jpg'
+)">
+    Mua ngay
+</button>
+</div>
+<div class=" card product rau-an-la">
+    <a href="xalach.html">
+    <img src="images/hat11.jpg"alt="Xà Lách"> 
+    </a>
+    <h3>Hạt Giống Xà Lách</h3>
+    
+    <p>35.000 VNĐ</p>
+
+    <button class="favorite-btn"
+    onclick="addFavorite('Hạt Giống Xà Lách')">
+        ❤️
+    </button>
+
+    <button onclick="addToCart(
+    'Hạt Giống Xà Lách',
+    '35.000 VNĐ',
+    'images/hat11.jpg')">
+        Mua ngay
+    </button>
+</div>
+
+<div class=" card product rau-an-la">
+    <a href="caixoong.html">
+    <img src="images/hat12.jpg"alt="Cải Xoong">
+    </a>
+    <h3>Hạt Giống Cải Xoong</h3>
+    <p>32.000 VNĐ</p>
+
+    <button class="favorite-btn"
+    onclick="addFavorite('Hạt Giống Cải Xoong')">
+        ❤️
+    </button>
+
+    <button onclick="addToCart(
+    'Hạt Giống Cải Xoong',
+    '32.000 VNĐ',
+    'images/hat12.jpg')">
+        Mua ngay
+    </button>
+</div>
+
+<div class=" card product rau-cu">
+    <a href="cuden.html">
+    <img src="images/hat13.jpg"alt="Củ Dền">
+    </a>
+    <h3>Hạt Giống Củ Dền</h3>
+    <p>40.000 VNĐ</p>
+
+    <button class="favorite-btn"
+    onclick="addFavorite('Hạt Giống Củ Dền')">
+        ❤️
+    </button>
+
+    <button onclick="addToCart(
+    'Hạt Giống Củ Dền',
+    '40.000 VNĐ',
+    'images/hat13.jpg')">
+        Mua ngay
+    </button>
+</div>
+
+<div class=" card product rau-cu">
+     <a href="khoaitay.html">
+    <img src="images/hat14.jpg"alt="Khoai Tây">
+    </a>
+    <h3>Hạt Giống Khoai Tây</h3>
+    <p>28.000 VNĐ</p>
+
+    <button class="favorite-btn"
+    onclick="addFavorite('Hạt Giống Khoai Tây')">
+        ❤️
+    </button>
+
+    <button onclick="addToCart(
+    'Hạt Giống Khoai Tây',
+    '28.000 VNĐ',
+    'images/hat14.jpg')">
+        Mua ngay
+    </button>
+</div>
+
+<div class=" card product rau-qua">
+    <a href="duahau.html">
+    <img src="images/hat15.jpg"alt="Dưa Hấu">
+    </a>
+    <h3>Hạt Giống Dưa Hấu</h3>
+    <p>30.000 VNĐ</p>
+
+    <button class="favorite-btn"
+    onclick="addFavorite('Hạt Giống Dưa Hấu')">
+        ❤️
+    </button>
+
+    <button onclick="addToCart(
+    'Hạt Giống Dưa Hấu',
+    '30.000 VNĐ',
+    'images/hat15.jpg')">
+        Mua ngay
+    </button>
+</div>
+<div class=" card product rau-qua">
+     <a href="bixanh.html">
+    <img src="images/hat16.jpg"alt="Bí Xanh">
+    </a>
+    <h3>Hạt Giống Bí Xanh</h3>
+    <p>30.000 VNĐ</p>
+
+    <button class="favorite-btn"
+    onclick="addFavorite('Hạt Giống Bí Xanh')">
+        ❤️
+    </button>
+
+    <button onclick="addToCart(
+    'Hạt Giống Bí Xanh',
+    '30.000 VNĐ',
+    'images/hat16.jpg')">
+        Mua ngay
+    </button>
+</div>
+<div class=" card product  gia-vi">
+     <a href="hungque.html">
+    <img src="images/hat17.jpg"alt="Húng Quế">
+    </a>
+    <h3>Hạt Giống Húng Quế</h3>
+    <p>30.000 VNĐ</p>
+
+    <button class="favorite-btn"
+    onclick="addFavorite('Hạt Giống Húng Quế')">
+        ❤️
+    </button>
+
+    <button onclick="addToCart(
+    'Hạt Giống Húng Quế',
+    '30.000 VNĐ',
+    'images/hat17.jpg')">
+        Mua ngay
+    </button>
+</div>
+<div class=" card product  gia-vi">
+    <a href="hanhla.html">
+    <img src="images/hat18.jpg" alt="Hành Lá">
+    </a>
+    <h3>Hạt Giống Hành Lá</h3>
+    <p>30.000 VNĐ</p>
+
+    <button class="favorite-btn"
+    onclick="addFavorite('Hạt Giống Hành Lá')">
+        ❤️
+    </button>
+
+    <button onclick="addToCart(
+    'Hạt Giống Hành Lá',
+    '30.000 VNĐ',
+    'images/hat18.jpg')">
+        Mua ngay
+    </button>
+</div>
+<div class=" card product  rau-an-la">
+    <a href="mongtoi.html">
+    <img src="images/hat19.jpg"alt="Mồng Tơi">
+    </a>
+    <h3>Hạt Giống Mồng Tơi</h3>
+    <p>30.000 VNĐ</p>
+
+    <button class="favorite-btn"
+    onclick="addFavorite('Hạt Giống Mồng Tơi')">
+        ❤️
+    </button>
+
+    <button onclick="addToCart(
+    'Hạt Giống Mồng Tơi',
+    '30.000 VNĐ',
+    'images/hat19.jpg')">
+        Mua ngay
+    </button>
+</div>
+<div class=" card product rau-qua">
+    <a href="bap.html">
+    <img src="images/hat20.jpg"alt="Bắp Ngọt">
+    </a>
+    <h3>Hạt Giống Bắp</h3>
+    <p>30.000 VNĐ</p>
+
+    <button class="favorite-btn"
+    onclick="addFavorite('Hạt Giống Bắp')">
+        ❤️
+    </button>
+
+    <button onclick="addToCart(
+    'Hạt Giống Bắp',
+    '30.000 VNĐ',
+    'images/hat20.jpg')">
+        Mua ngay
+    </button>
+</div>
+
+    </section>
+<section class="stats">
+
+    <div>
+        <h2>500+</h2>
+        <p>Khách hàng</p>
+    </div>
+
+    <div>
+        <h2>1000+</h2>
+        <p>Sản phẩm đã bán</p>
+    </div>
+
+    <div>
+        <h2>4.9⭐</h2>
+        <p>Đánh giá</p>
+    </div>
+
+</section>
+    <footer>
+       <h3>AgriSeed</h3>
+
+    <p>Địa chỉ: TP.HCM</p>
+
+    <p>Hotline: 0123 456 789</p>
+
+    <p>Email: agriseed@gmail.com</p>
+
+    <p>© 2026 AgriSeed. All Rights Reserved.</p>
+
+    </footer>
+    <div class="chatbot-btn" onclick="toggleChat()">
+    💬
+</div>
+
+<div class="chatbox" id="chatbox">
+
+    <div class="chat-header">
+        🌱 AgriSeed Hỗ Trợ
+        <span class="close-chat"
+          onclick="toggleChat()">
+        ❌
+    </span>
+    
+    </div>
+
+    <div class="chat-body" id="chat-body">
+
+        <div class="bot-message">
+            Xin chào! Tôi có thể giúp gì cho bạn?
+        </div>
+
+    </div>
+
+    <div class="chat-footer">
+
+        <input
+        type="text"
+        id="user-message"
+        placeholder="Nhập tin nhắn...">
+
+        <button onclick="sendChat()">
+            Gửi
+        </button>
+
+    </div>
+
+</div>
+<button onclick="topFunction()" id="backTop">
+    ⬆️
+</button>
+<script>
+let discount = 0;
+let promotions = [
+
+"🎉 Giảm 20% tất cả hạt giống rau xanh!",
+"🌱 Mua 2 tặng 1 cho hạt giống cà chua bi!",
+"🚚 Miễn phí vận chuyển đơn từ 200.000 VNĐ!",
+"🔥 Khuyến mãi cuối tuần giảm đến 30%!"
+
+];
+
+let promoIndex = 0;
+
+setInterval(function(){
+
+    promoIndex++;
+
+    if(promoIndex >= promotions.length){
+        promoIndex = 0;
+    }
+
+    document.getElementById("promo-banner")
+    .innerText = promotions[promoIndex];
+
+},3000);
+let cart = [];
+let total = 0;
+const savedCart =
+JSON.parse(localStorage.getItem("cart"));
+
+if(savedCart){
+
+    cart = savedCart;
+
+    cart.forEach(function(item){
+
+        total += parseInt(
+            item.price.replace(/\D/g,'')
+        );
+
+    });
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        function(){
+
+            document.getElementById("cart-count")
+            .innerText = cart.length;
+
+            document.getElementById("total-price")
+            .innerText =
+            "Tổng tiền: " +
+            total.toLocaleString('vi-VN') +
+            " VNĐ";
+
+        }
+    );
+}
+function addToCart(name, price, image){
+
+    cart.push({
+        name:name,
+        price:price,
+        image:image
+    });
+localStorage.setItem(
+    "cart",
+    JSON.stringify(cart)
+);
+     total += parseInt(price.replace(/\D/g,''));
+    document.getElementById("cart-count").innerText =
+    cart.length;
+
+    document.getElementById("total-price").innerText =
+    "Tổng tiền: " +
+    total.toLocaleString('vi-VN') +
+    " VNĐ";
+alert("Đã thêm vào giỏ hàng");
+}
+function showCart(){
+
+    let cartItems =
+    document.getElementById("cart-items");
+
+    cartItems.innerHTML = "";
+
+   cart.forEach(function(item,index){
+
+       cartItems.innerHTML += `
+<div class="cart-item">
+
+    <img src="${item.image}">
+
+    <div>
+        <h4>${item.name}</h4>
+        <p>${item.price}</p>
+
+        <button onclick="removeItem(${index})">
+            ❌ Xóa
+        </button>
+
+    </div>
+
+</div>
+`;
+    });
+   
+
+    let cartBox =
+    document.getElementById("cart-box");
+
+    if(cartBox.style.display === "none"){
+        cartBox.style.display = "block";
+    }else{
+        cartBox.style.display = "none";
+    }
+}   
+function removeItem(index){
+
+    total -= parseInt(
+        cart[index].price.replace(/\D/g,'')
+    );
+
+    cart.splice(index,1);
+
+    localStorage.setItem(
+        "cart",
+        JSON.stringify(cart)
+    );
+
+    document.getElementById("cart-count")
+    .innerText = cart.length;
+
+    document.getElementById("total-price")
+    .innerText =
+    "Tổng tiền: " +
+    total.toLocaleString('vi-VN') +
+    " VNĐ";
+
+    showCart();
+}
+function checkout(){
+
+    if(cart.length == 0){
+
+        alert("Giỏ hàng đang trống!");
+        return;
+    }
+
+    localStorage.setItem(
+        "bill",
+        JSON.stringify({
+            items: cart,
+            total: total
+        })
+    );
+let orders =
+JSON.parse(localStorage.getItem("orders"))
+|| [];
+
+orders.push({
+    date:new Date()
+});
+
+localStorage.setItem(
+    "orders",
+    JSON.stringify(orders)
+);
+let finalTotal =
+total - (total * discount / 100);
+
+localStorage.setItem(
+    "finalTotal",
+    finalTotal
+    
+);
+localStorage.setItem("discount", discount);
+    window.location.href =
+    "hoadon.html";
+
+
+    alert(
+"Thanh toán thành công!\n" +
+
+        "Tổng tiền: " +
+       (total - total * discount / 100)
+.toLocaleString('vi-VN')
+    );
+
+    cart = [];
+    total = 0;
+localStorage.removeItem("cart");
+    document.getElementById("cart-count").innerText = 0;
+
+    document.getElementById("cart-items").innerHTML = "";
+
+    document.getElementById("total-price").innerText =
+      "Tổng tiền: 0 VNĐ";
+}
+function searchProduct() {
+
+    let input = document
+        .getElementById("searchInput")
+        .value
+        .toLowerCase();
+
+    let products = document.querySelectorAll(".product");
+
+    products.forEach(function(product) {
+
+        let name = product
+            .querySelector("h3")
+            .innerText
+            .toLowerCase();
+
+        if (name.includes(input)) {
+            product.style.display = "block";
+        } else {
+            product.style.display = "none";
+        }
+
+    });
+}
+function showLogin(){
+
+    let box =
+    document.getElementById("login-box");
+
+    if(box.style.display=="none"){
+        box.style.display="block";
+    }
+    else{
+        box.style.display="none";
+    }
+}
+
+function login(){
+
+    let user =
+    document.getElementById("username").value;
+
+    let pass =
+    document.getElementById("password").value;
+
+    if(user=="admin" && pass=="123"){
+
+        alert("Đăng nhập thành công!");
+
+    }
+    else{
+
+        alert("Sai tài khoản hoặc mật khẩu!");
+
+    }
+}
+let slides = document.querySelectorAll(".slide");
+
+let currentSlide = 0;
+
+function autoSlide(){
+
+    slides[currentSlide].classList.remove("active");
+
+    currentSlide++;
+
+    if(currentSlide >= slides.length){
+        currentSlide = 0;
+    }
+
+    slides[currentSlide].classList.add("active");
+}
+
+setInterval(autoSlide,3000);
+function filterProduct(category){
+
+    let products =
+    document.querySelectorAll(".product");
+
+    products.forEach(function(product){
+
+        if(category === "all"){
+
+            product.style.display = "block";
+
+        }else{
+
+            if(product.classList.contains(category)){
+
+                product.style.display = "block";
+
+            }else{
+
+                product.style.display = "none";
+            }
+        }
+    });
+}
+</script>
+</script>
+<a href="https://zalo.me/0123456789" target="_blank" class="zalo-chat">
+    <img src="images/zalo.png" alt="Zalo">
+<script>
+
+function toggleDarkMode(){
+
+    document.body.classList.toggle("dark-mode");
+
+    if(document.body.classList.contains("dark-mode")){
+        localStorage.setItem("theme","dark");
+    }else{
+        localStorage.setItem("theme","light");
+    }
+}
+
+window.onload = function(){
+
+    if(localStorage.getItem("theme") === "dark"){
+        document.body.classList.add("dark-mode");
+    }
+
+}
+function sendMessage(event){
+
+    event.preventDefault();
+
+    let name =
+    document.getElementById("name").value;
+
+    let email =
+    document.getElementById("email").value;
+
+    let message =
+    document.getElementById("message").value;
+
+    let feedbacks =
+    JSON.parse(
+        localStorage.getItem("feedbacks")
+    ) || [];
+
+    feedbacks.push({
+        name:name,
+        email:email,
+        message:message
+    });
+
+    localStorage.setItem(
+        "feedbacks",
+        JSON.stringify(feedbacks)
+    );
+
+    alert("Gửi phản hồi thành công!");
+
+    event.target.reset();
+}
+function showContact(event) {
+    event.preventDefault(); // Ngăn chặn hành động mặc định của thẻ <a>
+    const contactSection = document.getElementById('lienhe');
+    if (contactSection.style.display === 'none' || contactSection.style.display === '') {
+        contactSection.style.display = 'block';
+    } else {
+        contactSection.style.display = 'none';
+    }
+}
+function addFavorite(product){
+
+    let favorites =
+    JSON.parse(
+        localStorage.getItem("favorites")
+    ) || [];
+
+    if(!favorites.includes(product)){
+
+        favorites.push(product);
+
+        localStorage.setItem(
+            "favorites",
+            JSON.stringify(favorites)
+        );
+
+        alert(product + " đã thêm vào yêu thích ❤️"
+);
+
+    }else{
+
+        alert(
+            "Sản phẩm đã có trong yêu thích!"
+        );
+    }
+}
+function applyVoucher(){
+
+    let code =
+    document.getElementById("voucher")
+    .value
+    .toUpperCase();
+
+    if(code === "GIAM10"){
+
+        discount = 10;
+
+        document.getElementById("voucher-message")
+        .innerHTML =
+        "✅ Áp dụng giảm giá 10%";
+
+    }
+    else if(code === "GIAM20"){
+
+        discount = 20;
+
+        document.getElementById("voucher-message")
+        .innerHTML =
+        "✅ Áp dụng giảm giá 20%";
+
+    }
+    else{
+
+        discount = 0;
+
+        document.getElementById("voucher-message")
+        .innerHTML =
+        "❌ Mã không hợp lệ";
+
+    }
+
+    updateTotal();
+}
+function updateTotal(){
+
+    let finalTotal =
+    total - (total * discount / 100);
+
+    updateTotal();
+   
+
+}
+function toggleChat(){
+
+    let box =
+    document.getElementById("chatbox");
+
+    if(box.style.display === "block"){
+        box.style.display = "none";
+    }else{
+        box.style.display = "block";
+    }
+}
+
+function sendChat(){
+
+    let input =
+    document.getElementById("user-message");
+
+    let message =
+    input.value.trim();
+
+    if(message === ""){
+        return;
+    }
+
+    let chatBody =
+    document.getElementById("chat-body");
+
+    chatBody.innerHTML +=
+    `<div class="user-message">
+        👤 ${message}
+    </div>`;
+
+    let reply = "";
+
+    if(message.includes("giá")){
+
+        reply =
+        "🌱 Giá sản phẩm từ 25.000 - 50.000 VNĐ.";
+
+    }
+    else if(message.includes("giao")){
+
+        reply =
+        "🚚 Thời gian giao hàng từ 2-5 ngày.";
+
+    }
+    else if(message.includes("liên hệ")){
+
+        reply =
+        "📞 Hotline: 0123 456 789";
+
+    }
+    else{
+
+        reply =
+        "🤖 Cảm ơn bạn đã liên hệ AgriSeed.";
+    }
+
+    chatBody.innerHTML +=
+    `<div class="bot-message">
+        ${reply}
+    </div>`;
+
+    input.value = "";
+
+    chatBody.scrollTop =
+    chatBody.scrollHeight;
+}
+window.onscroll = function(){
+
+    let btn =
+    document.getElementById("backTop");
+
+    if(document.body.scrollTop > 200 ||
+       document.documentElement.scrollTop > 200){
+
+        btn.style.display = "block";
+
+    }else{
+
+        btn.style.display = "none";
+    }
+}
+
+function topFunction(){
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+}
+function buyNow(){
+
+    let cart =
+    JSON.parse(localStorage.getItem("cart"))
+    || [];
+
+    cart.push({
+        name:"Hạt Giống Cải Bẹ Xanh",
+        price:"50.000 VNĐ",
+        image:"images/hạt1.jpg"
+    });
+
+    localStorage.setItem(
+        "cart",
+        JSON.stringify(cart)
+    );
+
+    alert("Đã thêm vào giỏ hàng!");
+
+    window.location.href="index.html";
+}
+window.onload = function(){
+
+    if(localStorage.getItem("theme") === "dark"){
+        document.body.classList.add("dark-mode");
+    }
+
+    if(localStorage.getItem("openCart") === "true"){
+
+        showCart();
+
+        localStorage.removeItem("openCart");
+    }
+}
+function buyNow(){
+
+    let cart =
+    JSON.parse(localStorage.getItem("cart"))
+    || [];
+
+    cart.push({
+        name:"Hạt Giống Cà Chua Bi",
+        price:"40.000 VNĐ",
+        image:"images/hat2.jpg"
+    });
+
+    localStorage.setItem(
+        "cart",
+        JSON.stringify(cart)
+    );
+
+    alert("Đã thêm vào giỏ hàng!");
+
+    window.location.href = "index.html";
+}
+function buyNow(){
+
+    let cart =
+    JSON.parse(localStorage.getItem("cart"))
+    || [];
+
+    cart.push({
+        name:"Hạt Giống Rau Muống",
+        price:"30.000 VNĐ",
+        image:"images/hat3.jpg"
+    });
+
+    localStorage.setItem(
+        "cart",
+        JSON.stringify(cart)
+    );
+
+    alert("Đã thêm vào giỏ hàng!");
+
+    window.location.href = "index.html";
+}
+function buyNow(){
+
+    let cart =
+    JSON.parse(localStorage.getItem("cart"))
+    || [];
+
+    cart.push({
+        name:"Hạt Giống Bí Đỏ",
+        price:"30.000 VNĐ",
+        image:"images/hat4.jpg"
+    });
+
+    localStorage.setItem(
+        "cart",
+        JSON.stringify(cart)
+    );
+
+    alert("Đã thêm vào giỏ hàng!");
+
+    window.location.href = "index.html";
+}
+function buyNow(){
+
+    let cart =
+    JSON.parse(localStorage.getItem("cart"))
+    || [];
+
+    cart.push({
+        name:"Hạt Giống Đậu Que",
+        price:"30.000 VNĐ",
+        image:"images/hat5.jpg"
+    });
+
+    localStorage.setItem(
+        "cart",
+        JSON.stringify(cart)
+    );
+
+    alert("Đã thêm vào giỏ hàng!");
+
+    window.location.href = "index.html";
+}
+function buyNow(){
+
+    let cart =
+    JSON.parse(localStorage.getItem("cart"))
+    || [];
+
+    cart.push({
+        name:"Hạt Giống Dưa Leo",
+        price:"35.000 VNĐ",
+        image:"images/hat6.jpg"
+    });
+
+    localStorage.setItem(
+        "cart",
+        JSON.stringify(cart)
+    );
+
+    alert("Đã thêm vào giỏ hàng!");
+
+    window.location.href = "index.html";
+}
+function buyNow(){
+
+    let cart =
+    JSON.parse(localStorage.getItem("cart"))
+    || [];
+
+    cart.push({
+        name:"Hạt Giống Ớt",
+        price:"25.000 VNĐ",
+        image:"images/hat7.jpg"
+    });
+
+    localStorage.setItem(
+        "cart",
+        JSON.stringify(cart)
+    );
+
+    alert("Đã thêm vào giỏ hàng!");
+
+    window.location.href="index.html";
+}
+function buyNow(){
+
+    let cart =
+    JSON.parse(localStorage.getItem("cart"))
+    || [];
+
+    cart.push({
+        name:"Hạt Giống Bắp Cải ",
+        price:"45.000 VNĐ",
+        image:"images/hat8.jpg"
+    });
+
+    localStorage.setItem(
+        "cart",
+        JSON.stringify(cart)
+    );
+
+    alert("Đã thêm vào giỏ hàng!");
+
+    window.location.href="index.html";
+}
+function buyNow(){
+
+    let cart =
+    JSON.parse(localStorage.getItem("cart"))
+    || [];
+
+    cart.push({
+        name:"Hạt Giống Mướp Hương",
+        price:"50.000 VNĐ",
+        image:"images/hat9.jpg"
+    });
+
+    localStorage.setItem(
+        "cart",
+        JSON.stringify(cart)
+    );
+
+    alert("Đã thêm vào giỏ hàng!");
+
+    window.location.href="index.html";
+}
+function buyNow(){
+
+    let cart =
+    JSON.parse(localStorage.getItem("cart"))
+    || [];
+
+    cart.push({
+        name:"Hạt Giống Cà Rốt",
+        price:"30.000 VNĐ",
+        image:"images/hat10.jpg"
+    });
+
+    localStorage.setItem(
+        "cart",
+        JSON.stringify(cart)
+    );
+
+    alert("Đã thêm vào giỏ hàng!");
+
+    window.location.href="index.html";
+}
+function buyNow(){
+
+    let cart =
+    JSON.parse(localStorage.getItem("cart"))
+    || [];
+
+    cart.push({
+        name:"Hạt Giống Xà Lách",
+        price:"35.000 VNĐ",
+        image:"images/hat11.jpg"
+    });
+
+    localStorage.setItem(
+        "cart",
+        JSON.stringify(cart)
+    );
+
+    alert("Đã thêm vào giỏ hàng!");
+
+    window.location.href="index.html";
+}
+function buyNow(){
+
+    let cart =
+    JSON.parse(localStorage.getItem("cart"))
+    || [];
+
+    cart.push({
+        name:"Hạt Giống Cải Xoong",
+        price:"32.000 VNĐ",
+        image:"images/hat12.jpg"
+    });
+
+    localStorage.setItem(
+        "cart",
+        JSON.stringify(cart)
+    );
+
+    alert("Đã thêm vào giỏ hàng!");
+
+    window.location.href="index.html";
+}
+function buyNow(){
+
+    let cart =
+    JSON.parse(localStorage.getItem("cart"))
+    || [];
+
+    cart.push({
+        name:"Hạt Giống Củ Dền",
+        price:"40.000 VNĐ",
+        image:"images/hat13.jpg"
+    });
+
+    localStorage.setItem(
+        "cart",
+        JSON.stringify(cart)
+    );
+
+    alert("Đã thêm vào giỏ hàng!");
+
+    window.location.href="index.html";
+}
+function buyNow(){
+
+    let cart =
+    JSON.parse(localStorage.getItem("cart"))
+    || [];
+
+    cart.push({
+        name:"Hạt Giống Khoai Tây",
+        price:"28.000 VNĐ",
+        image:"images/hat14.jpg"
+    });
+
+    localStorage.setItem(
+        "cart",
+        JSON.stringify(cart)
+    );
+
+    alert("Đã thêm vào giỏ hàng!");
+
+    window.location.href="index.html";
+}
+function buyNow(){
+
+    let cart =
+    JSON.parse(localStorage.getItem("cart"))
+    || [];
+
+    cart.push({
+        name:"Hạt Giống Dưa Hấu",
+        price:"30.000 VNĐ",
+        image:"images/hat15.jpg"
+    });
+
+    localStorage.setItem(
+        "cart",
+        JSON.stringify(cart)
+    );
+
+    alert("Đã thêm vào giỏ hàng!");
+
+    window.location.href="index.html";
+}
+function sendMessage(event){
+
+    event.preventDefault();
+
+    let name =
+    document.getElementById("name").value.trim();
+
+    let email =
+    document.getElementById("email").value.trim();
+
+    let message =
+    document.getElementById("message").value.trim();
+
+    if(name=="" || email=="" || message==""){
+
+        alert("Vui lòng nhập đầy đủ thông tin!");
+        return;
+
+    }
+
+    let feedbacks =
+    JSON.parse(localStorage.getItem("feedbacks"))
+    || [];
+
+    feedbacks.push({
+
+        name:name,
+        email:email,
+        message:message,
+        date:new Date().toLocaleString()
+
+    });
+
+    localStorage.setItem(
+        "feedbacks",
+        JSON.stringify(feedbacks)
+    );
+
+    alert("Gửi phản hồi thành công!");
+
+    document.getElementById("name").value="";
+    document.getElementById("email").value="";
+    document.getElementById("message").value="";
+}
+
+
+</script>
+</body>
+</html>

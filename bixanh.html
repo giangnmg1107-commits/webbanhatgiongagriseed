@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hạt Giống Bí Xanh</title>
+
+<style>
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f4f4f4;
+    margin:0;
+}
+
+h1{
+    background:#2e7d32;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin:0;
+}
+
+.product-detail{
+    max-width:1000px;
+    margin:40px auto;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 0 15px rgba(0,0,0,0.15);
+    display:flex;
+    gap:40px;
+}
+
+.product-detail img{
+    width:400px;
+    height:400px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.detail-info{
+    flex:1;
+}
+
+.price{
+    color:red;
+    font-size:28px;
+}
+
+.buy-btn{
+    background:#4caf50;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.back-btn{
+    display:inline-block;
+    margin-top:20px;
+    background:#2196f3;
+    color:white;
+    text-decoration:none;
+    padding:10px 20px;
+    border-radius:8px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🎃 Chi Tiết Sản Phẩm</h1>
+
+<div class="product-detail">
+
+
+<img src="images/hat16.jpg"
+     alt="Hạt Giống Bí Xanh">
+
+<div class="detail-info">
+
+    <h2>Hạt Giống Bí Xanh</h2>
+
+    <h3 class="price">
+        45.000 VNĐ
+    </h3>
+
+    <h3>⭐ Đánh giá khách hàng</h3>
+
+    <p>⭐⭐⭐⭐⭐ 4.8/5 (220 đánh giá)</p>
+
+    <h3>📄 Mô tả sản phẩm</h3>
+
+    <p>
+        Hạt giống bí xanh chất lượng cao,
+        dễ trồng, sinh trưởng mạnh và cho năng suất cao.
+    </p>
+
+    <p>
+        Quả dài, vỏ xanh đẹp,
+        thịt dày, vị ngọt tự nhiên,
+        thích hợp cho nhiều món ăn gia đình.
+    </p>
+
+    <p>
+        Thời gian thu hoạch:
+        60 - 75 ngày sau gieo.
+    </p>
+
+    <p>
+        Trọng lượng gói:
+        10g.
+    </p>
+
+    <h3>🌱 Hướng dẫn trồng</h3>
+
+    <ul>
+        <li>Ngâm hạt trong nước ấm 4 - 6 giờ.</li>
+        <li>Ủ hạt đến khi nứt nanh rồi đem gieo.</li>
+        <li>Trồng nơi có nhiều ánh nắng.</li>
+        <li>Tưới nước đều mỗi ngày.</li>
+        <li>Làm giàn để cây phát triển tốt hơn.</li>
+    </ul>
+
+    <button class="buy-btn" onclick="buyNow()">
+    🛒 Mua Ngay
+</button>
+
+    <br><br>
+
+    <a href="index.html" class="back-btn">
+        ⬅ Quay lại trang chủ
+    </a>
+
+</div>
+
+</div>
+<script>
+
+function buyNow(){
+
+    let cart =
+    JSON.parse(localStorage.getItem("cart"))
+    || [];
+
+    cart.push({
+        name:"Hạt Giống Bí Xanh",
+        price:"30.000 VNĐ",
+        image:"images/hat16.jpg"
+    });
+
+    localStorage.setItem(
+        "cart",
+        JSON.stringify(cart)
+    );
+
+    alert("Đã thêm vào giỏ hàng!");
+
+    window.location.href="index.html";
+}
+
+</script>
+</body>
+</html>

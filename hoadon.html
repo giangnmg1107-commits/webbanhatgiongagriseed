@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Hóa đơn</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    background:#f5f5f5;
+    padding:30px;
+}
+
+.bill{
+    max-width:700px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+h1{
+    color:#2E7D32;
+    text-align:center;
+}
+
+#bill-items{
+    margin-top:20px;
+}
+
+.total{
+    font-size:24px;
+    color:red;
+    font-weight:bold;
+    margin-top:20px;
+}
+
+.btn{
+    background:#4CAF50;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+</style>
+</head>
+<body>
+
+<div class="bill">
+
+<h1>🧾 HÓA ĐƠN THANH TOÁN</h1>
+<div class="invoice-container">
+
+    <div class="invoice-header">
+
+        <div>
+            <h1>🌱 AgriSeed</h1>
+            <p>Chuyên cung cấp hạt giống chất lượng cao</p>
+        </div>
+
+        <div class="order-info">
+            <p><b>Mã đơn:</b> #AGR001</p>
+            <p><b>Ngày:</b> <span id="date"></span></p>
+            <p><b>Trạng thái:</b>
+                <span class="status">
+                    Đã thanh toán
+                </span>
+            </p>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <h2>🧾 HÓA ĐƠN THANH TOÁN</h2>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Sản phẩm</th>
+                <th>Giá</th>
+            </tr>
+        </thead>
+
+        <tbody id="invoice-items">
+        </tbody>
+
+    </table>
+
+    <div class="summary">
+
+        <p>
+            Giảm giá:
+            <span id="discount"></span>%
+        </p>
+
+        <h2>
+            Tổng thanh toán:
+            <span id="total-price"></span>
+        </h2>
+
+    </div>
+
+    <div class="btn-group">
+
+        <button onclick="window.print()"
+                class="print-btn">
+            🖨 In hóa đơn
+        </button>
+
+        <a href="index.html">
+            <button class="home-btn">
+                ⬅ Trang chủ
+            </button>
+        </a>
+
+    </div>
+
+</div>
+
+<script>
+
+let bill =
+JSON.parse(localStorage.getItem("bill"));
+
+let html = "";
+
+bill.items.forEach(function(item){
+
+    html += `
+    <tr>
+        <td>${item.name}</td>
+        <td>${item.price}</td>
+    </tr>
+    `;
+});
+
+document.getElementById("invoice-items")
+.innerHTML = html;
+
+let finalTotal =
+localStorage.getItem("finalTotal") || 0;
+
+let discount =
+localStorage.getItem("discount") || 0;
+
+document.getElementById("discount")
+.innerText = discount;
+
+document.getElementById("total-price")
+.innerText =
+Number(finalTotal)
+.toLocaleString('vi-VN')
++ " VNĐ";
+
+document.getElementById("date")
+.innerText =
+new Date()
+.toLocaleDateString('vi-VN');
+
+</script>
+
+</body>
+</html>

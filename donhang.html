@@ -1,0 +1,457 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đơn Hàng Của Tôi</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Arial,sans-serif;
+background:#f5f5f5;
+padding:20px;
+}
+
+h1{
+text-align:center;
+color:#4CAF50;
+margin-bottom:20px;
+}
+
+.thongke{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:15px;
+margin-bottom:20px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:10px;
+text-align:center;
+box-shadow:0 2px 5px rgba(0,0,0,.15);
+}
+
+.card p{
+font-size:28px;
+font-weight:bold;
+color:#4CAF50;
+}
+
+.form{
+background:white;
+padding:20px;
+border-radius:10px;
+margin-bottom:20px;
+}
+
+.form h2{
+margin-bottom:10px;
+}
+
+.form input{
+width:100%;
+padding:10px;
+margin:5px 0;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+.them{
+background:#4CAF50;
+color:white;
+border:none;
+padding:10px 20px;
+border-radius:5px;
+cursor:pointer;
+margin-top:10px;
+}
+
+.tools{
+margin-bottom:15px;
+}
+
+.tools input{
+padding:10px;
+width:250px;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+background:white;
+}
+
+th,td{
+border:1px solid #ddd;
+padding:10px;
+text-align:center;
+}
+
+th{
+background:#4CAF50;
+color:white;
+}
+
+.btn-view,
+.btn-cancel,
+.btn-delete{
+border:none;
+padding:6px 10px;
+border-radius:5px;
+cursor:pointer;
+color:white;
+}
+
+.btn-view{
+background:#2196F3;
+}
+
+.btn-cancel{
+background:#ff9800;
+}
+
+.btn-delete{
+background:#f44336;
+}
+
+.danggiao{
+color:orange;
+font-weight:bold;
+}
+
+.dahuy{
+color:red;
+font-weight:bold;
+}
+
+a{
+display:inline-block;
+margin-top:20px;
+text-decoration:none;
+font-weight:bold;
+color:#4CAF50;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>📦 Đơn Hàng Của Tôi</h1>
+
+<div class="thongke">
+
+<div class="card">
+<h3>Tổng đơn</h3>
+<p id="tongdon">0</p>
+</div>
+
+<div class="card">
+<h3>Đang giao</h3>
+<p id="danggiao">0</p>
+</div>
+
+<div class="card">
+<h3>Đã hủy</h3>
+<p id="dahuy">0</p>
+</div>
+
+</div>
+
+<div class="form">
+
+<h2>➕ Thêm Đơn Hàng</h2>
+
+<input type="text" id="ma" placeholder="Mã đơn hàng">
+
+<input type="text" id="khachhang" placeholder="Tên khách hàng">
+
+<input type="text" id="SDT" placeholder="SĐT">
+
+<input type="text" id="sanpham" placeholder="Tên sản phẩm">
+
+<input type="number" id="soluong" placeholder="Số lượng">
+
+<input type="text" id="tien" placeholder="Thành tiền">
+
+<button class="them" onclick="themDon()">
+Thêm đơn hàng
+</button>
+
+</div>
+
+<div class="tools">
+
+<input
+type="text"
+id="search"
+placeholder="🔍 Tìm mã đơn..."
+onkeyup="timDon()">
+
+</div>
+
+<table>
+
+<thead>
+<tr>
+<th>Mã đơn</th>
+<th>Khách hàng</th>
+<th>Sản phẩm</th>
+<th>Số lượng</th>
+<th>Thành tiền</th>
+<th>Trạng thái</th>
+<th>Chi tiết</th>
+<th>Hủy</th>
+<th>Xóa</th>
+</tr>
+</thead>
+
+<tbody id="danhsach">
+
+</tbody>
+
+</table>
+
+<a href="index.html">⬅ Quay lại trang chủ</a>
+
+<script>
+localStorage.removeItem("orders");
+let orders =
+JSON.parse(localStorage.getItem("orders"))
+|| [];
+
+function saveOrders(){
+
+localStorage.setItem(
+"orders",
+JSON.stringify(orders)
+);
+
+}
+
+function renderOrders(){
+
+let html = "";
+
+let dangGiao = 0;
+let daHuy = 0;
+
+orders.forEach((order,index)=>{
+
+if(order.trangthai=="Đang giao"){
+dangGiao++;
+}
+
+if(order.trangthai=="Đã hủy"){
+daHuy++;
+}
+
+html += `
+
+<tr>
+
+<td>${order.ma}</td>
+
+<td>${order.khachhang}</td>
+
+<td>${order.sanpham}</td>
+
+<td>${order.soluong}</td>
+
+<td>${order.tien}</td>
+
+<td class="${
+order.trangthai=="Đã hủy"
+?
+"dahuy"
+:
+"danggiao"
+}">
+${order.trangthai}
+</td>
+
+<td>
+<button
+class="btn-view"
+onclick="xemDon(${index})">
+Xem
+</button>
+</td>
+
+<td>
+<button
+class="btn-cancel"
+onclick="huyDon(${index})">
+Hủy
+</button>
+</td>
+
+<td>
+<button
+class="btn-delete"
+onclick="xoaDon(${index})">
+Xóa
+</button>
+</td>
+
+</tr>
+
+`;
+
+});
+
+document.getElementById("danhsach")
+.innerHTML = html;
+
+document.getElementById("tongdon")
+.innerHTML = orders.length;
+
+document.getElementById("danggiao")
+.innerHTML = dangGiao;
+
+document.getElementById("dahuy")
+.innerHTML = daHuy;
+
+}
+
+function themDon(){
+
+let ma =
+document.getElementById("ma").value.trim();
+
+let kh =
+document.getElementById("khachhang").value.trim();
+
+let sp =
+document.getElementById("sanpham").value.trim();
+
+let sl =
+document.getElementById("soluong").value.trim();
+
+let tien =
+document.getElementById("tien").value.trim();
+
+if(
+ma=="" ||
+kh=="" ||
+sp=="" ||
+sl=="" ||
+tien==""
+){
+alert("Vui lòng nhập đầy đủ thông tin!");
+return;
+}
+
+orders.push({
+
+ma:ma,
+khachhang:kh,
+sanpham:sp,
+soluong:sl,
+tien:tien,
+trangthai:"Đang giao"
+
+});
+
+saveOrders();
+
+renderOrders();
+
+document.getElementById("ma").value="";
+document.getElementById("khachhang").value="";
+document.getElementById("sanpham").value="";
+document.getElementById("soluong").value="";
+document.getElementById("tien").value="";
+
+}
+
+function xemDon(index){
+
+let order = orders[index];
+
+alert(
+"Mã đơn: " + order.ma +
+"\nKhách hàng: " + order.khachhang +
+"\nSản phẩm: " + order.sanpham +
+"\nSố lượng: " + order.soluong +
+"\nThành tiền: " + order.tien +
+"\nTrạng thái: " + order.trangthai
+);
+
+}
+
+function huyDon(index){
+
+if(confirm("Bạn muốn hủy đơn hàng này?")){
+
+orders[index].trangthai="Đã hủy";
+
+saveOrders();
+
+renderOrders();
+
+}
+
+}
+
+function xoaDon(index){
+
+if(confirm("Bạn muốn xóa đơn hàng này?")){
+
+orders.splice(index,1);
+
+saveOrders();
+
+renderOrders();
+
+}
+
+}
+
+function timDon(){
+
+let key =
+document.getElementById("search")
+.value
+.toUpperCase();
+
+let rows =
+document.querySelectorAll("#danhsach tr");
+
+rows.forEach(function(row){
+
+let ma =
+row.cells[0]
+.innerText
+.toUpperCase();
+
+if(ma.includes(key)){
+row.style.display="";
+}else{
+row.style.display="none";
+}
+
+});
+
+}
+
+renderOrders();
+
+</script>
+
+</body>
+</html>
+

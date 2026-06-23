@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trang Quản Trị</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f5f5f5;
+    padding:20px;
+}
+
+h1{
+    text-align:center;
+    color:#4CAF50;
+    margin-bottom:20px;
+}
+
+.dashboard{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    margin-bottom:25px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    text-align:center;
+    box-shadow:0 2px 5px rgba(0,0,0,.15);
+}
+
+.card h2{
+    color:#4CAF50;
+    font-size:35px;
+}
+
+.tools{
+    display:flex;
+    gap:10px;
+    margin-bottom:15px;
+    flex-wrap:wrap;
+}
+
+.tools input{
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    width:250px;
+}
+
+.tools button{
+    background:#4CAF50;
+    color:white;
+    border:none;
+    padding:10px 15px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+}
+
+th,td{
+    border:1px solid #ddd;
+    padding:10px;
+    text-align:center;
+}
+
+th{
+    background:#4CAF50;
+    color:white;
+}
+
+.btn-delete{
+    background:#f44336;
+    color:white;
+    border:none;
+    padding:7px 12px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.danggiao{
+    color:orange;
+    font-weight:bold;
+}
+
+.dahuy{
+    color:red;
+    font-weight:bold;
+}
+
+a{
+    display:inline-block;
+    margin-top:20px;
+    color:#4CAF50;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>📊 Hệ Thống Quản Trị Đơn Hàng</h1>
+
+<div class="dashboard">
+
+<div class="card">
+<h2 id="tongDon">0</h2>
+<p>Tổng đơn hàng</p>
+</div>
+
+<div class="card">
+<h2 id="dangGiao">0</h2>
+<p>Đang giao</p>
+</div>
+
+<div class="card">
+<h2 id="daHuy">0</h2>
+<p>Đã hủy</p>
+</div>
+<div class="card">
+<h2 id="tongFeedback">0</h2>
+<p>Phản hồi</p>
+</div>
+</div>
+
+<div class="tools">
+
+<input
+type="text"
+id="search"
+placeholder="🔍 Tìm mã đơn..."
+onkeyup="timDon()">
+
+<button onclick="loadOrders()">
+Làm mới
+</button>
+
+</div>
+
+<table>
+
+<thead>
+<tr>
+<th>STT</th>
+<th>Mã đơn</th>
+<th>Khách hàng</th>
+<th>SĐT</th>
+<th>Sản phẩm</th>
+<th>Số lượng</th>
+<th>Thành tiền</th>
+<th>Trạng thái</th>
+<th>Xóa</th>
+</tr>
+</thead>
+
+<tbody id="orderTable">
+</tbody>
+
+</table>
+
+<a href="index.html">
+⬅ Quay lại trang chủ
+</a>
+<h2 style="margin-top:30px;color:#4CAF50;">
+📧 Danh Sách Phản Hồi
+<input
+type="text"
+id="searchFeedback"
+placeholder="🔍 Tìm theo tên hoặc email..."
+onkeyup="timFeedback()"
+style="margin:10px 0;padding:10px;width:300px;">
+</h2>
+
+<table>
+
+<thead>
+<tr>
+<th>STT</th>
+<th>Họ tên</th>
+<th>Email</th>
+<th>Nội dung</th>
+<th>Ngày gửi</th>
+<th>Xóa</th>
+</tr>
+</thead>
+
+<tbody id="feedbackTable">
+</tbody>
+
+</table>
+<script>
+
+let orders =
+JSON.parse(localStorage.getItem("orders"))
+|| [];
+
+function loadOrders(){
+
+orders =
+JSON.parse(localStorage.getItem("orders"))
+|| [];
+
+let html="";
+
+let dangGiao=0;
+let daHuy=0;
+
+orders.forEach((item,index)=>{
+
+if(item.trangthai=="Đang giao")
+dangGiao++;
+
+if(item.trangthai=="Đã hủy")
+daHuy++;
+
+html += `
+<tr>
+
+<td>${index+1}</td>
+
+<td>${item.ma}</td>
+
+<td>${item.khachhang}</td>
+
+<td>${item.sdt}</td>
+
+<td>${item.sanpham}</td>
+
+<td>${item.soluong}</td>
+
+<td>${item.tien}</td>
+
+<td class="${
+item.trangthai=="Đã hủy"
+? "dahuy"
+: "danggiao"
+}">
+${item.trangthai}
+</td>
+
+<td>
+<button
+class="btn-delete"
+onclick="xoaDon(${index})">
+Xóa
+</button>
+</td>
+
+</tr>
+`;
+
+});
+
+document.getElementById("orderTable")
+.innerHTML=html;
+
+document.getElementById("tongDon")
+.innerHTML=orders.length;
+
+document.getElementById("dangGiao")
+.innerHTML=dangGiao;
+
+document.getElementById("daHuy")
+.innerHTML=daHuy;
+
+}
+
+function xoaDon(index){
+
+if(confirm("Bạn muốn xóa đơn hàng này?")){
+
+orders.splice(index,1);
+
+localStorage.setItem(
+"orders",
+JSON.stringify(orders)
+);
+
+loadOrders();
+
+}
+
+}
+
+function timDon(){
+
+let key=
+document.getElementById("search")
+.value.toUpperCase();
+
+let rows=
+document.querySelectorAll("#orderTable tr");
+
+rows.forEach(row=>{
+
+let ma=
+row.cells[1].innerText.toUpperCase();
+
+row.style.display=
+ma.includes(key)
+? ""
+: "none";
+
+});
+
+}
+
+loadOrders();
+/* PHẢN HỒI KHÁCH HÀNG */
+
+let feedbacks =
+JSON.parse(localStorage.getItem("feedbacks"))
+|| [];
+
+let feedbackHtml = "";
+
+feedbacks.forEach((item,index)=>{
+
+feedbackHtml += `
+<tr>
+<td>${index+1}</td>
+<td>${item.name}</td>
+<td>${item.email}</td>
+<td>${item.message}</td>
+<td>${item.date || ""}</td>
+
+<td>
+<button
+class="btn-delete"
+onclick="xoaFeedback(${index})">
+Xóa
+</button>
+</td>
+
+</tr>
+`;
+});
+
+document.getElementById("feedbackTable")
+.innerHTML = feedbackHtml;
+function xoaFeedback(index){
+
+let feedbacks =
+JSON.parse(localStorage.getItem("feedbacks"))
+|| [];
+
+if(confirm("Xóa phản hồi này?")){
+
+feedbacks.splice(index,1);
+
+localStorage.setItem(
+"feedbacks",
+JSON.stringify(feedbacks)
+);
+
+loadOrders();
+
+}
+
+}
+
+function timFeedback(){
+
+let key =
+document.getElementById("searchFeedback")
+.value
+.toUpperCase();
+
+let rows =
+document.querySelectorAll("#feedbackTable tr");
+
+rows.forEach(row=>{
+
+let text =
+row.innerText.toUpperCase();
+
+row.style.display =
+text.includes(key)
+? ""
+: "none";
+
+});
+
+}
+</script>
+
+</body>
+</html>

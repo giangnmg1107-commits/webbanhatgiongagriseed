@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Hạt Giống Xà Lách</title>
+
+<style>
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f4f4f4;
+    margin:0;
+    padding:0;
+}
+
+h1{
+    text-align:center;
+    background:#2e7d32;
+    color:white;
+    padding:20px;
+    margin:0;
+}
+
+.product-detail{
+    max-width:1000px;
+    margin:40px auto;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 0 15px rgba(0,0,0,0.15);
+
+    display:flex;
+    gap:40px;
+}
+
+.product-detail img{
+    width:400px;
+    height:400px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.detail-info{
+    flex:1;
+}
+
+.price{
+    color:red;
+    font-size:28px;
+}
+
+.buy-btn{
+    background:#4caf50;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.buy-btn:hover{
+    background:#2e7d32;
+}
+
+.back-btn{
+    display:inline-block;
+    margin-top:20px;
+    background:#2196f3;
+    color:white;
+    text-decoration:none;
+    padding:10px 20px;
+    border-radius:8px;
+}
+
+.back-btn:hover{
+    background:#1976d2;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🌱 Chi Tiết Sản Phẩm</h1>
+
+<div class="product-detail">
+
+
+<img src="images/hat11.jpg"
+     alt="Hạt Giống Xà Lách">
+
+<div class="detail-info">
+
+    <h2>Hạt Giống Xà Lách</h2>
+
+    <h3 class="price">
+        35.000 VNĐ
+    </h3>
+
+    <h3>⭐ Đánh giá khách hàng</h3>
+
+    <p>⭐⭐⭐⭐⭐ 4.8/5 (185 đánh giá)</p>
+
+    <h3>📄 Mô tả sản phẩm</h3>
+
+    <p>
+        Hạt giống xà lách chất lượng cao,
+        tỷ lệ nảy mầm tốt, dễ trồng và phát triển nhanh.
+    </p>
+
+    <p>
+        Xà lách có lá xanh tươi, giòn ngọt,
+        phù hợp làm salad, ăn sống hoặc chế biến món ăn.
+    </p>
+
+    <p>
+        Thời gian thu hoạch:
+        35 - 45 ngày sau gieo.
+    </p>
+
+    <p>
+        Trọng lượng gói:
+        10g.
+    </p>
+
+    <h3>🌿 Hướng dẫn trồng</h3>
+
+    <ul>
+        <li>Ngâm hạt trong nước ấm 2 - 3 giờ.</li>
+        <li>Gieo hạt vào đất tơi xốp.</li>
+        <li>Tưới nước nhẹ mỗi ngày.</li>
+        <li>Đặt nơi có ánh nắng buổi sáng.</li>
+        <li>Bón phân hữu cơ định kỳ.</li>
+    </ul>
+
+    <button class="buy-btn" onclick="buyNow()">
+    🛒 Mua Ngay
+</button>
+
+    <br><br>
+
+    <a href="index.html" class="back-btn">
+        ⬅ Quay lại trang chủ
+    </a>
+
+</div>
+
+
+</div>
+<script>
+
+function buyNow(){
+
+    let cart =
+    JSON.parse(localStorage.getItem("cart"))
+    || [];
+
+    cart.push({
+        name:"Hạt Giống Xà Lách",
+        price:"35.000 VNĐ",
+        image:"images/hat11.jpg"
+    });
+
+    localStorage.setItem(
+        "cart",
+        JSON.stringify(cart)
+    );
+
+    alert("Đã thêm vào giỏ hàng!");
+
+    window.location.href="index.html";
+}
+
+</script>
+</body>
+</html>

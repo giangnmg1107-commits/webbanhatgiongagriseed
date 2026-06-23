@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Sản phẩm yêu thích</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    padding:30px;
+    background:#f5f5f5;
+}
+
+.box{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+}
+
+li{
+    margin:10px 0;
+    font-size:18px;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="box">
+
+<h1>❤️ Sản phẩm yêu thích</h1>
+
+<ul id="favorite-list"></ul>
+
+<a href="index.html">
+⬅ Quay lại trang chủ
+</a>
+
+</div>
+
+<script>
+
+let favorites =
+JSON.parse(
+localStorage.getItem("favorites")
+) || [];
+
+let html = "";
+
+favorites.forEach(function(item){
+
+   html += `
+<li>
+    ❤️ ${item}
+    <button onclick="removeFavorite('${item}')">
+        ❌
+    </button>
+</li>
+`;
+
+});
+function removeFavorite(product){
+
+    let favorites =
+    JSON.parse(localStorage.getItem("favorites"))
+    || [];
+
+    favorites =
+    favorites.filter(item => item !== product);
+
+    localStorage.setItem(
+        "favorites",
+        JSON.stringify(favorites)
+    );
+
+    location.reload();
+}
+
+document.getElementById(
+"favorite-list"
+).innerHTML = html;
+
+</script>
+
+</body>
+</html>
